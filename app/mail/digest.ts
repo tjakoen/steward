@@ -5,7 +5,7 @@
 // parameter, so a test can build a digest and "send" it without a browser, a
 // mailbox or a clock.
 
-import type { Client, Customer, Ticket } from '../domain/types.ts';
+import type { Client, Customer } from '../domain/types.ts';
 import type { Repositories, SettingsRepository } from '../repo/ports.ts';
 import type { PrintOptions } from '../pdf/print.ts';
 import type { Attachment } from './mime.ts';

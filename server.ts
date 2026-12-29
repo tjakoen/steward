@@ -18,7 +18,7 @@ import { createStream, type Stream } from '@tjakoen/batch/http/stream.ts';
 import { createInteractionLayer } from '@tjakoen/grain/ai/interaction-layer.ts';
 import { createStreamLogSink } from '@tjakoen/grain/ai/timeline-log.ts';
 import {
-  isAction, actionsForKind, surface, type Intent,
+  isAction, actionsForKind, type Intent,
 } from '@tjakoen/grain/ai/contract.ts';
 import { buildManifest, type ManifestTarget } from '@tjakoen/grain/ai/manifest.ts';
 // MILL / PROOF / CRUMB

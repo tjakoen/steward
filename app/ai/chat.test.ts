@@ -49,6 +49,8 @@ test('an empty message is a no-op (no model call, no ops)', async () => {
 
 test('a streamer failure settles the bubble with an honest message', async () => {
   const { ops, tools } = fakeTools();
+  // A stream that dies before its first chunk, so there is nothing to yield.
+  // oxlint-disable-next-line require-yield
   const boom = async function* (): AsyncIterable<string> { throw new Error('daemon down'); };
   const decision = await streamChatReply(intent('hi'), tools, () => boom());
   expect(decision.ok).toBe(false);

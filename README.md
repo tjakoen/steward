@@ -1,7 +1,12 @@
-# STEWARD
+# 🗂️ STEWARD
+
+[![Made with Claude](https://img.shields.io/badge/Made_with-Claude-D97757?logo=anthropic&logoColor=white)](https://portfolio.tjakoen.com/notes/ten-times-zero)
+[![CI](https://github.com/tjakoen/steward/actions/workflows/ci.yml/badge.svg)](https://github.com/tjakoen/steward/actions/workflows/ci.yml)
+![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 An AI-first admin cockpit — a **task-ticket CRM with branded document
-generation**, built on the [BREAD stack](https://tjakoen.github.io) (no-build,
+generation**, built on the [BREAD stack](https://portfolio.tjakoen.com) (no-build,
 Bun, server-rendered hypermedia).
 
 Clients, customers and tickets in one place; every ticket renders to a branded
@@ -211,3 +216,6 @@ Plans and their full reasoning are in `plans/`, and readable in the app at
 ## License
 
 MIT — see [LICENSE](./LICENSE).
+
+---
+🤖 **Built with Claude.** I don't prompt and pray, I prompt and prove. [How I actually work with AI, receipts and all →](https://portfolio.tjakoen.com/notes/ten-times-zero)

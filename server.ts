@@ -77,6 +77,7 @@ import { applyUpdate, checkForUpdate, cleanupOldBinaries } from './app/update.ts
 import { dataDir } from './app/paths.ts';
 import { buildReport } from './app/report/index.ts';
 import { reportCard, reportPage } from './app/view/report.ts';
+import { guardRoutes, LOOPBACK, refuseForeign } from './app/local-only.ts';
 
 // ---- storage + services ----
 db(); // ensure schema exists
@@ -1127,6 +1128,8 @@ if (config.packaged) {
 
 const server = listen((port) => Bun.serve({
   port,
+  // Loopback only: there is no login, so nothing off this machine may connect. See app/local-only.ts.
+  hostname: LOOPBACK,
   // An SSE response that has said nothing is an IDLE connection, and Bun closes those
   // after 10 seconds by default — so an op fired at a tab that has been quiet lands
   // nowhere until EventSource reconnects. 0007's browser pass lost an hour to this as a
@@ -1137,7 +1140,7 @@ const server = listen((port) => Bun.serve({
   // and this raises the bar the heartbeat has to clear. A desktop app sits open and
   // quiet all day, so this is the normal case, not the edge one.
   idleTimeout: 255,
-  routes: {
+  routes: guardRoutes({
     // --- the door ---
     '/intent': {
       POST: async (req: Request) => {
@@ -2564,9 +2567,11 @@ const server = listen((port) => Bun.serve({
     // Also the marker a second launch probes before deciding whether the port is held by
     // another STEWARD or by something else entirely (see app/launch.ts).
     '/healthz': () => Response.json({ name: 'steward', version: config.version, packaged: config.packaged }),
-  },
+  }),
 
   async fetch(req: Request) {
+    const refused = refuseForeign(req);
+    if (refused) return refused;
     const p = new URL(req.url).pathname;
     // /styles, /scripts, /assets, /app, /fonts, and PROOF's and CRUMB's four named files.
     if (isAsset(p)) return serveAsset(p);
